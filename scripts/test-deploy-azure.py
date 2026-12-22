@@ -66,6 +66,8 @@ class DeploymentTests(unittest.TestCase):
         properties = definition["properties"]
         self.assertEqual(properties["configuration"]["ingress"]["customDomains"][0]["certificateId"], "certificate")
         self.assertEqual(properties["template"]["scale"]["minReplicas"], 0)
+        self.assertEqual(properties["template"]["scale"]["maxReplicas"], 1)
+        self.assertEqual(properties["template"]["containers"][0]["resources"], {"cpu": 0.25, "memory": "0.5Gi"})
         container = properties["template"]["containers"][0]
         self.assertIn({"name": "EXISTING", "secretRef": "existing-secret"}, container["env"])
         self.assertEqual(next(probe for probe in container["probes"] if probe["type"] == "Readiness")["httpGet"]["path"], "/health/ready")
@@ -76,6 +78,8 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(definition["name"], "prod-sporkast-api")
         properties = definition["properties"]
         self.assertEqual(properties["template"]["scale"]["minReplicas"], 1)
+        self.assertEqual(properties["template"]["scale"]["maxReplicas"], 2)
+        self.assertEqual(properties["template"]["containers"][0]["resources"], {"cpu": 0.5, "memory": "1Gi"})
         variables = properties["template"]["containers"][0]["env"]
         self.assertIn({"name": "ASPNETCORE_ENVIRONMENT", "value": "Production"}, variables)
         self.assertIn({"name": "ConnectionStrings__Discovery", "secretRef": "discovery-database"}, variables)

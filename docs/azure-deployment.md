@@ -15,7 +15,7 @@ Manual runs can supply `image_digest` to promote an existing image from this GHC
 
 GitHub environment policies restrict development to `develop` and production to `main`. The bootstrap branch `codex/azure-production-pipeline` is temporarily allowed in both environments while the deployment changes await review; remove these two bootstrap exceptions after merging and promoting the release.
 
-Development scales to zero with a maximum of two replicas. Production keeps one replica warm and scales to two. Each replica has one CPU and 2 GiB of memory. Production has a separate Azure environment and Log Analytics workspace.
+Development scales from zero to one replica with 0.25 vCPU and 0.5 GiB of memory. Production keeps one replica warm for scheduled Discovery refreshes and scales to two, each with 0.5 vCPU and 1 GiB of memory. Production has a separate Azure environment and Log Analytics workspace.
 
 ## Authentication and secrets
 

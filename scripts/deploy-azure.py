@@ -80,10 +80,10 @@ def main():
 
     template = properties["template"]
     template["revisionSuffix"] = f"deploy-{int(time.time())}"
-    template.setdefault("scale", {}).update({"minReplicas": 1 if production else 0, "maxReplicas": 2})
+    template.setdefault("scale", {}).update({"minReplicas": 1 if production else 0, "maxReplicas": 2 if production else 1})
     container = template["containers"][0]
     container["image"] = image
-    container["resources"] = {"cpu": 1, "memory": "2Gi"}
+    container["resources"] = {"cpu": 0.5, "memory": "1Gi"} if production else {"cpu": 0.25, "memory": "0.5Gi"}
     variables = {variable["name"]: variable for variable in container.get("env", [])}
     variables["ASPNETCORE_ENVIRONMENT"] = {"name": "ASPNETCORE_ENVIRONMENT", "value": "Production" if production else "Development"}
     variables["ConnectionStrings__Discovery"] = {"name": "ConnectionStrings__Discovery", "secretRef": "discovery-database"}
